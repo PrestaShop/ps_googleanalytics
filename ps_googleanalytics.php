@@ -50,7 +50,7 @@ class Ps_Googleanalytics extends Module
         $this->version = '6.1.0';
         $this->ps_versions_compliancy = ['min' => '8.2.0', 'max' => _PS_VERSION_];
         $this->author = 'PrestaShop';
-        $this->module_key = 'fd2aaefea84ac1bb512e6f1878d990b8';
+        $this->module_key = '0d936c3207b4b9e79417d6e9d196c192';
         $this->bootstrap = true;
 
         parent::__construct();
