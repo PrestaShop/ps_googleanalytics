@@ -167,14 +167,17 @@ class HookDisplayBackOfficeHeader implements HookInterface
             // Set the order context for transaction data and cart pricing
             Shop::setContext(Shop::CONTEXT_SHOP, (int) $order->id_shop);
             $this->context->shop = new Shop((int) $order->id_shop);
-            $this->context->currency = new Currency((int) $order->id_currency);
+            // The order currency or language may no longer exist, keep the back-office ones then
+            $orderCurrency = new Currency((int) $order->id_currency);
+            if (Validate::isLoadedObject($orderCurrency)) {
+                $this->context->currency = $orderCurrency;
+            }
             $orderLanguage = new Language((int) $order->id_lang);
-            // The order language may have been deleted since, keep the back-office one then
             if (Validate::isLoadedObject($orderLanguage)) {
                 $this->context->language = $orderLanguage;
+                $translator->setLocale($orderLanguage->locale);
             }
             $this->context->customer = new Customer((int) $order->id_customer);
-            $translator->setLocale($this->context->language->locale);
             $cart = new Cart((int) $order->id_cart);
             $this->context->cart = $cart;
 
