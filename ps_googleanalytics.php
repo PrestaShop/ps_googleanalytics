@@ -128,6 +128,18 @@ class Ps_Googleanalytics extends Module
     }
 
     /**
+     * Product page additional-info hook
+     * This block is re-rendered when the shopper picks another combination, which is where
+     * view_item has to be sent again
+     */
+    public function hookDisplayProductAdditionalInfo()
+    {
+        $hook = new PrestaShop\Module\Ps_Googleanalytics\Hooks\HookDisplayProductAdditionalInfo($this, $this->context);
+
+        return $hook->run();
+    }
+
+    /**
      * Hook admin order.
      * This function is run to send transactions and refunds details
      */
