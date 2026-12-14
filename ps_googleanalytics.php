@@ -39,7 +39,6 @@ class Ps_Googleanalytics extends Module
     public $description;
     public $confirmUninstall;
     public $products = [];
-    public $_debug = 0;
     private $tools = null;
     private $dataHandler = null;
 
@@ -211,19 +210,6 @@ class Ps_Googleanalytics extends Module
         $hook = new PrestaShop\Module\Ps_Googleanalytics\Hooks\HookActionCarrierProcess($this, $this->context);
         $hook->setParams($params);
         $hook->run();
-    }
-
-    protected function _debugLog($function, $log)
-    {
-        if (!$this->_debug) {
-            return true;
-        }
-
-        $myFile = _PS_MODULE_DIR_ . $this->name . '/logs/analytics.log';
-        $fh = fopen($myFile, 'a');
-        fwrite($fh, date('F j, Y, g:i a') . ' ' . $function . "\n");
-        fwrite($fh, print_r($log, true) . "\n\n");
-        fclose($fh);
     }
 
     /**

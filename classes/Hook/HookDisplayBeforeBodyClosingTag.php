@@ -213,9 +213,7 @@ class HookDisplayBeforeBodyClosingTag implements HookInterface
      */
     private function renderLogin()
     {
-        // Render it only on login page AND if we are not creating a new account in older PS versions
-        // For newer versions, registrations are handled with standalone registration controller.
-        if ($this->context->controller->php_self != 'authentication' || isset($_GET['create_account'])) {
+        if ($this->context->controller->php_self != 'authentication') {
             return;
         }
 
@@ -228,9 +226,7 @@ class HookDisplayBeforeBodyClosingTag implements HookInterface
      */
     private function renderRegistration()
     {
-        if ($this->context->controller->php_self != 'registration' &&
-            ($this->context->controller->php_self != 'authentication' || !isset($_GET['create_account']))
-        ) {
+        if ($this->context->controller->php_self != 'registration') {
             return;
         }
 
